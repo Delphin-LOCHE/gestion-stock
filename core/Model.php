@@ -1,10 +1,11 @@
 <?php
-include "Database.php";
-class Model{
-    public $db;
+// core/Model.php
 
-    public function __construct(){
-        $database = new Database();
-        return $this->db = $database->connect();
+abstract class Model {
+    protected $db;
+    
+    public function __construct() {
+        $this->db = Database::getInstance();
     }
 }
+?>
